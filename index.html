@@ -169,7 +169,6 @@ nav{position:fixed;top:0;left:0;right:0;z-index:100;background:rgba(8,5,16,0.95)
 </head>
 <body>
 
-<!-- ══ LANDING ══ -->
 <div id="landing" class="screen active">
   <nav>
     <div class="logo"><span class="s">SLIM</span><span class="r">RITUAL</span><span style="font-size:9px;color:#7a6080;margin-left:3px">™</span></div>
@@ -248,7 +247,6 @@ nav{position:fixed;top:0;left:0;right:0;z-index:100;background:rgba(8,5,16,0.95)
   </div>
 </div>
 
-<!-- ══ FORMULARIO ══ -->
 <div id="form" class="screen">
   <div class="form-screen">
     <div class="logo" style="font-size:22px;margin-bottom:36px"><span class="s">SLIM</span><span class="r">RITUAL</span><span style="font-size:9px;color:#7a6080">™</span></div>
@@ -265,7 +263,6 @@ nav{position:fixed;top:0;left:0;right:0;z-index:100;background:rgba(8,5,16,0.95)
 
     <div class="form-card">
 
-      <!-- PASO 1 -->
       <div id="paso1">
         <p class="step-tag">Paso 1 de 4</p>
         <h2 class="step-title">Tus datos</h2>
@@ -285,7 +282,6 @@ nav{position:fixed;top:0;left:0;right:0;z-index:100;background:rgba(8,5,16,0.95)
         <button class="btn" style="width:100%;padding:16px;font-size:14px" onclick="nextStep(1)">Continuar →</button>
       </div>
 
-      <!-- PASO 2 -->
       <div id="paso2" style="display:none">
         <p class="step-tag">Paso 2 de 4</p>
         <h2 class="step-title">¿Cuál es tu figura?</h2>
@@ -298,7 +294,6 @@ nav{position:fixed;top:0;left:0;right:0;z-index:100;background:rgba(8,5,16,0.95)
         </div>
       </div>
 
-      <!-- PASO 3 -->
       <div id="paso3" style="display:none">
         <p class="step-tag">Paso 3 de 4</p>
         <h2 class="step-title">Tu estilo de vida</h2>
@@ -344,7 +339,6 @@ nav{position:fixed;top:0;left:0;right:0;z-index:100;background:rgba(8,5,16,0.95)
         </div>
       </div>
 
-      <!-- PASO 4 -->
       <div id="paso4" style="display:none">
         <p class="step-tag">Paso 4 de 4</p>
         <h2 class="step-title">Tu código y foto</h2>
@@ -382,7 +376,6 @@ nav{position:fixed;top:0;left:0;right:0;z-index:100;background:rgba(8,5,16,0.95)
   </div>
 </div>
 
-<!-- ══ LOADING ══ -->
 <div id="loading" class="screen">
   <div class="loading-screen">
     <div class="logo" style="font-size:22px;margin-bottom:48px"><span class="s">SLIM</span><span class="r">RITUAL</span></div>
@@ -393,7 +386,6 @@ nav{position:fixed;top:0;left:0;right:0;z-index:100;background:rgba(8,5,16,0.95)
   </div>
 </div>
 
-<!-- ══ RESULTADOS ══ -->
 <div id="results" class="screen">
   <div class="results-header">
     <div class="logo" style="font-size:18px;margin-bottom:14px"><span class="s">SLIM</span><span class="r">RITUAL</span><span style="font-size:9px;color:#7a6080">™</span></div>
@@ -455,14 +447,11 @@ nav{position:fixed;top:0;left:0;right:0;z-index:100;background:rgba(8,5,16,0.95)
 </div>
 
 <script>
-// ══ STATE ══
 let datos = {};
 let tipoCuerpoSel = '';
 let planData = null;
 let fotoB64 = null;
 
-// ══ SILUETAS HUMANAS NATURALES (SVG) ══
-// Siluetas estilizadas con proporciones humanas suaves (cabeza, cuello, hombros, cintura, cadera, piernas)
 const siluetasMujer = [
   {
     id:'reloj_arena', label:'Reloj de arena', sub:'Cintura definida', color:'#f472b4',
@@ -572,350 +561,4 @@ function selectSilueta(id, color, label) {
   sel.innerHTML = `
     ${buildSiluetaSVG(s, true)}
     <div class="silueta-name" style="color:${color}">${label}</div>
-    <div class="silueta-sub" style="color:${color}CC">${s.sub}</div>
-    <div class="check-badge" style="background:${color}">✓</div>
-  `;
-
-  const msg = document.getElementById('seleccion-msg');
-  msg.style.display = 'block';
-  msg.innerHTML = `✓ Seleccionaste: <strong style="color:var(--rosa)">${label}</strong> — El plan se adaptará a tu morfología específica.`;
-}
-
-// ══ FOTO ══
-function previewFoto(input) {
-  const file = input.files[0];
-  if (!file) return;
-  const reader = new FileReader();
-  reader.onload = e => {
-    fotoB64 = e.target.result;
-    document.getElementById('foto-placeholder').style.display = 'none';
-    const img = document.getElementById('foto-preview');
-    img.src = fotoB64;
-    img.style.display = 'block';
-  };
-  reader.readAsDataURL(file);
-}
-
-// ══ NAVEGACIÓN ══
-function goTo(screen) {
-  document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
-  document.getElementById(screen).classList.add('active');
-  window.scrollTo(0,0);
-  if (screen === 'form') renderSiluetas();
-}
-
-function nextStep(from) {
-  if (from === 1) {
-    const n = document.getElementById('f-nombre').value.trim();
-    const e = document.getElementById('f-edad').value;
-    const p = document.getElementById('f-peso').value;
-    const a = document.getElementById('f-altura').value;
-    if (!n || !e || !p || !a) { alert('Por favor completa todos los campos'); return; }
-  }
-  if (from === 2 && !tipoCuerpoSel) { alert('Por favor elige tu tipo de cuerpo'); return; }
-  document.getElementById('paso'+from).style.display = 'none';
-  document.getElementById('paso'+(from+1)).style.display = 'block';
-  updateSteps(from+1);
-}
-
-function prevStep(from) {
-  document.getElementById('paso'+from).style.display = 'none';
-  document.getElementById('paso'+(from-1)).style.display = 'block';
-  updateSteps(from-1);
-}
-
-function updateSteps(current) {
-  for (let i = 1; i <= 4; i++) {
-    const dot = document.getElementById('dot'+i);
-    dot.className = 'step-dot ' + (i < current ? 'done' : i === current ? 'active' : 'pending');
-    dot.textContent = i < current ? '✓' : i;
-    if (i < 4) document.getElementById('line'+i).className = 'step-line ' + (i < current ? 'done' : 'pending');
-  }
-}
-
-// ══ CONTADOR LANDING ══
-let cnt = 0;
-const interval = setInterval(() => {
-  cnt = Math.min(cnt + Math.floor(Math.random()*45)+5, 2847);
-  document.getElementById('counter').textContent = cnt.toLocaleString();
-  if (cnt >= 2847) clearInterval(interval);
-}, 30);
-
-// ══ LOADING ══
-const msgs = ['Validando tu código de acceso...','Analizando tu tipo de cuerpo...','Calculando tu ayuno ideal...','Diseñando tu menú semanal...','Creando ejercicios para tu morfología...','¡Tu plan está listo! ✨'];
-function startLoading(nombre) {
-  document.getElementById('loading-nombre').textContent = nombre.split(' ')[0] + '...';
-  const dots = document.getElementById('loading-dots');
-  dots.innerHTML = msgs.map(() => `<div class="ldot" style="width:8px"></div>`).join('');
-  let i = 0;
-  const t = setInterval(() => {
-    if (i < msgs.length) {
-      document.getElementById('loading-msg').textContent = msgs[i];
-      const allDots = dots.querySelectorAll('.ldot');
-      allDots.forEach((d, j) => {
-        if (j <= i) { d.style.background = 'var(--rosa)'; d.style.width = '28px'; }
-      });
-      i++;
-    } else clearInterval(t);
-  }, 1400);
-}
-
-// ══ TABS ══
-function showTab(id, btn) {
-  document.querySelectorAll('.tab-content').forEach(t => t.classList.remove('active'));
-  document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
-  document.getElementById('tab-'+id).classList.add('active');
-  btn.classList.add('active');
-}
-
-// ══ VALIDAR CÓDIGO DE UN SOLO USO + GENERAR PLAN ══
-async function generarPlan() {
-  const codigoInput = document.getElementById('f-codigo');
-  const codeMsg = document.getElementById('code-msg');
-  const btnGen = document.getElementById('btn-generar');
-  const codigo = (codigoInput.value || '').trim().toUpperCase();
-
-  if (!codigo || codigo.length < 4) {
-    codeMsg.style.color = '#f87171';
-    codeMsg.textContent = 'Introduce un código de acceso válido de un solo uso.';
-    codigoInput.focus();
-    return;
-  }
-
-  datos = {
-    nombre: document.getElementById('f-nombre').value.trim(),
-    edad: document.getElementById('f-edad').value,
-    peso: document.getElementById('f-peso').value,
-    altura: document.getElementById('f-altura').value,
-    sexo: document.getElementById('f-sexo').value,
-    objetivo: document.getElementById('f-objetivo').value,
-    actividad: document.getElementById('f-actividad').value,
-    horaDespertar: document.getElementById('f-despertar').value,
-    horaCena: document.getElementById('f-cena').value,
-    condicion: document.getElementById('f-condicion').value.trim(),
-    tipoCuerpo: tipoCuerpoSel,
-    codigo
-  };
-
-  btnGen.disabled = true;
-  codeMsg.style.color = '#fbbf24';
-  codeMsg.textContent = 'Comprobando código...';
-
-  // Llama al endpoint serverless en Vercel (/api/index.js) backed by Upstash Redis
-  try {
-    const resp = await fetch('/api/index', {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ action: 'redeem', code: codigo, clientName: datos.nombre })
-    });
-
-    if (resp.status === 404) {
-      // Si aún no has desplegado /api/index.js en Vercel, avisa con claridad
-      btnGen.disabled = false;
-      codeMsg.style.color = '#f87171';
-      codeMsg.textContent = 'Falta subir el archivo api/index.js en Vercel para validar códigos en Redis.';
-      return;
-    }
-
-    const result = await resp.json();
-    if (!resp.ok || !result.valid) {
-      btnGen.disabled = false;
-      codeMsg.style.color = '#f87171';
-      codeMsg.textContent = result.message || 'Este código no es válido o ya fue utilizado.';
-      return;
-    }
-  } catch (err) {
-    btnGen.disabled = false;
-    codeMsg.style.color = '#f87171';
-    codeMsg.textContent = 'No se pudo conectar con el servidor de códigos. Revisa Vercel y Upstash Redis.';
-    return;
-  }
-
-  const horaComida = parseInt(datos.horaCena, 10) - 8;
-  planData = getPersonalizedPlan(datos, horaComida);
-
-  goTo('loading');
-  startLoading(datos.nombre);
-
-  setTimeout(() => {
-    renderResults();
-    goTo('results');
-    btnGen.disabled = false;
-  }, 5500);
-}
-
-function getPersonalizedPlan(d, horaComida) {
-  const horaComidaFmt = horaComida < 0 ? horaComida + 24 : horaComida;
-  const esMujer = d.sexo === 'femenino';
-  return {
-    ayuno: [
-      {hora:`${d.horaDespertar}:00`,tipo:'ayuno',titulo:'Te despiertas — en ayuno',desc:'Agua con limón o té verde/infusión sin azúcar. Mantén hidratación constante.'},
-      {hora:`${parseInt(d.horaDespertar,10)+1}:00`,tipo:'ayuno',titulo:'🚶 Caminata suave en ayunas',desc:'20–30 minutos a ritmo cómodo. Favorece la sensibilidad a la insulina y la energía.'},
-      {hora:`${horaComidaFmt}:00`,tipo:'comer',titulo:'⭐ Primera comida — rompes el ayuno',desc:'Prioriza proteína y fibra: huevos, yogur griego natural o tortilla con verduras.'},
-      {hora:'16:00',tipo:'comer',titulo:'🥗 Comida principal',desc:'Proteína magra (pollo, pescado o legumbres) + verduras variadas + porción moderada de arroz, patata o quinoa.'},
-      {hora:'19:00',tipo:'comer',titulo:'🥜 Merienda opcional',desc:'Un puñado de frutos secos, fruta entera o yogur natural solo si tienes hambre real.'},
-      {hora:`${d.horaCena}:00`,tipo:'cierre',titulo:'🚫 Cierra la ventana de comida',desc:'A partir de esta hora solo agua o infusiones sin calorías hasta mañana.'},
-    ],
-    menu: ['Lunes','Martes','Miércoles','Jueves','Viernes','Sábado','Domingo'].map((dia, idx) => {
-      const desayunos = [
-        '2–3 huevos revueltos + ½ aguacate + infusión',
-        'Yogur griego natural sin azúcar + semillas de chía + frutos rojos',
-        'Tortilla de 2 huevos con espinacas + 1 pieza de fruta',
-        'Kéfir o yogur natural + nueces + canela',
-        'Huevos cocidos + tomate natural + aceite de oliva virgen extra',
-        'Tostada integral de centeno + aguacate y pavo/huevo',
-        'Revuelto de huevos y champiñones + infusión'
-      ];
-      const almuerzos = [
-        'Pechuga de pollo a la plancha + brócoli + quinoa',
-        'Merluza o bacalao al horno + ensalada variada + patata cocida',
-        'Lentejas guisadas suaves con verduras + ensalada fresca',
-        'Salmón a la plancha + calabacín asado + arroz basmati',
-        'Pavo salteado con pimientos y calabaza + ensalada',
-        'Garbanzos con espinacas y huevo duro',
-        'Pollo al limón con verduras al vapor y ensalada'
-      ];
-      const cenas = [
-        'Crema de calabaza + pescado blanco a la plancha',
-        'Revuelto de calabacín y gambas o huevo + ensalada verde',
-        'Caldo de verduras casero + tortilla francesa',
-        'Pechuga o pavo a la plancha + espárragos y ensalada',
-        'Crema de puerro y calabacín + merluza al horno',
-        'Ensalada completa de hojas verdes, atún, huevo y aguacate',
-        'Verduras asadas al horno + pescado o huevo al gusto'
-      ];
-      return {
-        dia,
-        desayuno: desayunos[idx],
-        almuerzo: almuerzos[idx],
-        cena: cenas[idx]
-      };
-    }),
-    ejercicios: [
-      {dia:'Lunes',tipo: esMujer ? '🍑 Glúteos + Piernas' : '🦵 Piernas + Glúteos',descanso:false,ejercicios:[{nombre:'Hip Thrust / Puente de glúteo',series:'4×15–20',como:'Apoya espalda alta o tumbada, sube cadera y contrae glúteos 2 seg arriba'},{nombre:'Sentadilla Sumo',series:'4×12–15',como:'Pies más anchos que caderas, punteras ligeramente afuera, baja controlada'},{nombre:'Zancada Reversa',series:'3×10–12 c/pierna',como:'Da un paso atrás bajando rodilla suavemente, mantén torso estable'},{nombre:'Patada de glúteo en cuadrupedia',series:'3×15 c/pierna',como:'Sin arquear la zona lumbar, eleva talón hacia el techo'}]},
-      {dia:'Martes',tipo: esMujer ? '💜 Pecho + Brazos' : '💪 Pecho + Brazos',descanso:false,ejercicios:[{nombre:'Flexiones apoyando rodillas o encimera',series:'4×10–12',como:'Manos un poco más abiertas que hombros, baja el pecho de forma controlada'},{nombre:'Press de pecho en suelo o sofá',series:'4×12–15',como:'Empuja hacia arriba sin bloquear codos de golpe'},{nombre:'Aperturas suaves',series:'3×12',como:'Abre brazos con leve flexión de codos y junta al centro'},{nombre:'Fondos de tríceps en silla firme',series:'3×10–12',como:'Baja flexionando codos manteniendo la espalda cerca del asiento'}]},
-      {dia:'Miércoles',tipo:'🚶 Descanso activo',descanso:true},
-      {dia:'Jueves',tipo: esMujer ? '💜 Pecho + Tono superior' : '💪 Torso + Brazos',descanso:false,ejercicios:[{nombre:'Press inclinado',series:'4×12–15',como:'Apoyo inclinado, trabaja parte superior del pecho y hombro frontal'},{nombre:'Curl de bíceps',series:'3×12–15',como:'Codos pegados al costado, sube sin balancear la espalda'},{nombre:'Remo a una mano',series:'3×12 c/brazo',como:'Apoya una mano y tira del codo hacia atrás juntando escápulas'},{nombre:'Extensión de tríceps',series:'3×12–15',como:'Extiende antebrazos con control sin forzar el cuello'}]},
-      {dia:'Viernes',tipo: esMujer ? '🍑 Glúteos Full' : '🍑 Glúteos + Estabilidad',descanso:false,ejercicios:[{nombre:'Hip Thrust con pausa',series:'4×15–20',como:'Pausa de 2 segundos arriba apretando glúteos'},{nombre:'Sentadilla Búlgara',series:'3×10 c/pierna',como:'Empeine o puntera trasera apoyada en banco/sofá, baja vertical'},{nombre:'Abducción de cadera tumbada de lado',series:'3×20 c/lado',como:'Eleva la pierna superior sin girar la cadera'},{nombre:'Elevación de rodillas / marcha en sitio',series:'3×45 seg',como:'Ritmo constante y postura erguida'}]},
-      {dia:'Sábado',tipo:'✨ Abdomen + Core',descanso:false,ejercicios:[{nombre:'Plancha frontal',series:'3×25–40 seg',como:'Antebrazos apoyados, abdomen firme, sin dejar caer la cadera'},{nombre:'Bicicleta abdominal controlada',series:'3×16–20',como:'Movimiento lento y consciente, sin tirar del cuello'},{nombre:'Plancha lateral',series:'3×20 seg c/lado',como:'Cadera elevada en línea con hombro y pies'},{nombre:'Superman / Extensión lumbar suave',series:'3×12',como:'Eleva brazo y pierna opuestos suavemente'}]},
-      {dia:'Domingo',tipo:'😴 Descanso total',descanso:true},
-    ]
-  };
-}
-
-// ══ RENDER RESULTS ══
-function renderResults() {
-  const d = datos;
-  const p = planData;
-  const horaComida = parseInt(d.horaCena, 10) - 8;
-  const horaComidaFmt = horaComida < 0 ? horaComida + 24 : horaComida;
-  const imc = (Number(d.peso) / ((Number(d.altura)/100)**2)).toFixed(1);
-  const tipoLabel = d.tipoCuerpo.replace('_',' ');
-
-  if (fotoB64) {
-    document.getElementById('r-avatar').innerHTML = `<img src="${fotoB64}" class="avatar">`;
-  } else {
-    document.getElementById('r-avatar').innerHTML = `<div class="avatar-ph">👤</div>`;
-  }
-  document.getElementById('r-nombre').innerHTML = `Hola, <span style="color:var(--rosa)">${d.nombre.split(' ')[0]}</span> 👋`;
-  document.getElementById('r-info').textContent = `${d.peso}kg · ${d.altura}cm · ${d.edad} años · Figura: ${tipoLabel}`;
-  document.getElementById('r-codigo-badge').textContent = `✓ Código activado (un solo uso): ${d.codigo}`;
-  document.getElementById('r-imc').textContent = imc;
-  document.getElementById('r-meta').textContent = `${Math.round(Number(d.peso)*.82)}–${Math.round(Number(d.peso)*.88)}kg`;
-
-  // ayuno
-  document.getElementById('ayuno-labels').innerHTML = `
-    <span style="color:#f87171;font-weight:700">🚫 Cierra ${d.horaCena}:00</span>
-    <span style="color:#8a7290">😴 Descanso nocturno</span>
-    <span style="color:var(--oro);font-weight:700">✅ Come ${horaComidaFmt}:00</span>
-  `;
-  document.getElementById('ayuno-list').innerHTML = (p.ayuno||[]).map(item => {
-    const col = item.tipo==='comer' ? 'var(--oro)' : item.tipo==='cierre' ? '#f87171' : '#fbbf24';
-    const cls = item.tipo==='comer' ? 'gold' : '';
-    return `<div class="r-card ${cls}">
-      <div style="display:flex;gap:14px">
-        <div style="font-weight:800;font-size:15px;min-width:68px;color:${col};flex-shrink:0">${item.hora}</div>
-        <div>
-          <div style="font-weight:700;color:var(--cream);font-size:15px;margin-bottom:4px">${item.titulo}</div>
-          <div style="font-size:13px;color:#9d8a9f;line-height:1.7">${item.desc}</div>
-        </div>
-      </div>
-    </div>`;
-  }).join('');
-
-  // menú
-  document.getElementById('menu-list').innerHTML = (p.menu||[]).map(m => `
-    <div class="r-card">
-      <div style="font-family:'Cormorant Garamond',serif;font-size:20px;color:var(--oro);margin-bottom:14px">${m.dia}</div>
-      ${[['🌅','Desayuno',m.desayuno],['☀️','Almuerzo',m.almuerzo],['🌙','Cena',m.cena]].map(([e,l,v]) => `
-        <div class="menu-row">
-          <span style="font-size:18px;flex-shrink:0">${e}</span>
-          <div><div class="menu-lab">${l}</div><div class="menu-val">${v}</div></div>
-        </div>
-      `).join('')}
-    </div>
-  `).join('');
-
-  // glúteos
-  document.getElementById('gluteos-sub').innerHTML = `Adaptados a tu figura: <strong style="color:#f472b4;text-transform:capitalize">${tipoLabel}</strong>`;
-  const gluteosDias = (p.ejercicios||[]).filter(x => !x.descanso && (x.tipo?.includes('lúteo')||x.tipo?.includes('ierna')||x.tipo?.includes('ull')||x.tipo?.includes('Full')));
-  document.getElementById('gluteos-list').innerHTML = gluteosDias.map(dia => renderDia(dia,'#f472b4')).join('');
-
-  // pecho
-  document.getElementById('pecho-sub').innerHTML = `Adaptado a tu figura: <strong style="color:var(--morado);text-transform:capitalize">${tipoLabel}</strong>`;
-  const pechoDias = (p.ejercicios||[]).filter(x => !x.descanso && (x.tipo?.includes('echo')||x.tipo?.includes('razo')||x.tipo?.includes('ono')||x.tipo?.includes('Tono')||x.tipo?.includes('Torso')));
-  document.getElementById('pecho-list').innerHTML = pechoDias.map(dia => renderDia(dia,'var(--morado)')).join('');
-
-  // progreso
-  const fotoHtml = fotoB64
-    ? `<img src="${fotoB64}" style="width:130px;height:130px;border-radius:50%;object-fit:cover;border:3px solid var(--rosa);display:block;margin:0 auto 14px">`
-    : `<div style="width:120px;height:120px;border-radius:50%;background:rgba(232,84,122,0.12);border:2px dashed rgba(232,84,122,0.3);display:flex;align-items:center;justify-content:center;font-size:48px;margin:0 auto 14px">👤</div>`;
-  document.getElementById('progreso-foto').innerHTML = `
-    ${fotoHtml}
-    <div style="font-family:'Cormorant Garamond',serif;font-size:20px;color:var(--cream);margin-bottom:6px">Foto inicial · ${new Date().toLocaleDateString('es-ES',{day:'numeric',month:'long',year:'numeric'})}</div>
-    <div style="font-size:13px;color:#9d8a9f">${d.peso}kg · ${d.altura}cm · Figura: <span style="color:var(--rosa);text-transform:capitalize">${tipoLabel}</span></div>
-  `;
-
-  const pesoNum = Number(d.peso);
-  document.getElementById('progreso-meses').innerHTML = [
-    [1,`${pesoNum-4}–${pesoNum-3} kg`,'Reducción de retención e inflamación inicial. Primeros cambios.'],
-    [2,`${pesoNum-7}–${pesoNum-6} kg`,'Cambios visibles en contorno y mayor energía diaria.'],
-    [3,`${pesoNum-10}–${pesoNum-9} kg`,'Figura más definida y hábitos consolidados.'],
-    [6,`${Math.round(pesoNum*.82)}–${Math.round(pesoNum*.85)} kg`,'¡Meta alcanzada! Transformación sostenida.'],
-  ].map(([mes,pesoRango,nota]) => `
-    <div class="r-card rosa">
-      <div style="display:flex;gap:14px;align-items:center">
-        <div class="mes-badge">
-          <div style="font-size:8px;color:var(--rosa);font-weight:700;text-transform:uppercase;letter-spacing:1px">Mes</div>
-          <div style="font-family:'Cormorant Garamond',serif;font-size:20px;color:var(--rosa);font-weight:700">${mes}</div>
-        </div>
-        <div>
-          <div style="font-family:'Cormorant Garamond',serif;font-size:22px;color:var(--rosa);margin-bottom:3px">${pesoRango}</div>
-          <div style="font-size:12px;color:#9d8a9f;line-height:1.6">${nota}</div>
-        </div>
-      </div>
-    </div>
-  `).join('');
-}
-
-function renderDia(diaObj, color) {
-  return `<div class="r-card" style="border-color:${color}33">
-    <div class="dia-header">
-      <div class="dia-name">${diaObj.dia}</div>
-      <div class="dia-tipo" style="background:${color}15;color:${color};border:1px solid ${color}33">${diaObj.tipo}</div>
-    </div>
-    ${(diaObj.ejercicios||[]).map((ex,j) => `
-      <div class="ex-row">
-        <div class="ex-num" style="background:${color}18;color:${color}">${j+1}</div>
-        <div>
-          <div style="font-weight:700;color:var(--cream);font-size:14px;margin-bottom:2px">${ex.nombre}</div>
-          <div style="font-size:12px;color:#9d8a9f">${ex.series}</div>
-          ${ex.como?`<div style="font-size:11px;color:#7a6080;margin-top:2px;line-height:1.5">${ex.como}</div>`:''}
-        </div>
-      </div>
-    `).join('')}
-  </div>`;
-}
-</script>
-</body>
-</html>
+    <div class="silueta-sub" style="color:${color}CC">${
